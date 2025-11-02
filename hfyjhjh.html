@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Site Engraçadinho — Surpresa</title>
+<style>
+  :root{
+    --bg:#0f1724;
+    --card:#0b1220;
+    --accent:#ffb86b;
+    --muted:#9aa4b2;
+    --glass: rgba(255,255,255,0.04);
+  }
+  *{box-sizing:border-box;font-family:Inter, "Segoe UI", Roboto, system-ui, -apple-system;}
+  html,body{height:100%;margin:0;background:
+    radial-gradient(1200px 600px at 10% 20%, rgba(255,184,107,0.06), transparent),
+    radial-gradient(800px 500px at 90% 80%, rgba(99,102,241,0.04), transparent),
+    var(--bg);
+    color:#e6eef8;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px;}
+  .card{
+    width:100%;
+    max-width:940px;
+    background:linear-gradient(180deg, rgba(255,255,255,0.02), var(--glass));
+    border-radius:20px;
+    padding:28px;
+    box-shadow: 0 8px 30px rgba(2,6,23,0.6);
+    display:grid;
+    grid-template-columns: 1fr 380px;
+    gap:22px;
+    align-items:stretch;
+  }
+  @media (max-width:880px){
+    .card{grid-template-columns:1fr; padding:20px;}
+  }
+
+  /* left area */
+  .left{padding:18px;}
+  .logo{display:flex;gap:12px;align-items:center;margin-bottom:12px;}
+  .logo .emoji{font-size:32px; transform:rotate(-12deg) translateY(-2px);}
+  h1{margin:0;font-size:28px;letter-spacing:-0.3px}
+  p.lead{color:var(--muted);margin:8px 0 18px;max-width:52ch}
+
+  /* joke box */
+  .joke{
+    background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border-radius:12px;padding:18px;border:1px solid rgba(255,255,255,0.03);
+    margin-bottom:14px;
+  }
+  .joke .text{font-size:18px}
+  .buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px;}
+  button{
+    background:transparent;border:1px solid rgba(255,255,255,0.06);color:inherit;padding:10px 14px;border-radius:10px;
+    cursor:pointer;transition:all .18s;backdrop-filter: blur(4px);
+  }
+  button.primary{background:linear-gradient(90deg,var(--accent), #ff7b88); color:#0a0a0a; border:0; font-weight:600;}
+  button:hover{transform:translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.4);}
+  .small{font-size:13px;color:var(--muted);padding:8px 10px;border-radius:8px;border:1px dashed rgba(255,255,255,0.03)}
+  .foot{color:var(--muted);font-size:13px;margin-top:10px}
+
+  /* right area */
+  .right{
+    background:linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01));
+    border-radius:12px;padding:16px;border:1px solid rgba(255,255,255,0.03);
+    display:flex;flex-direction:column;gap:12px;
+    align-items:stretch;
+  }
+  .robot{
+    background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+    border-radius:10px;padding:12px;display:flex;gap:12px;align-items:center;
+  }
+  .bot-face{width:62px;height:62px;border-radius:14px;background:linear-gradient(180deg,#eaf2ff,#d7e8ff);display:flex;align-items:center;justify-content:center;font-size:34px;color:#0a2540}
+  .bot-text{color:var(--muted);font-size:14px}
+  .responses{flex:1;overflow:auto;padding:6px;border-radius:8px;min-height:120px}
+  .resp{background:rgba(255,255,255,0.02);padding:8px;margin-bottom:8px;border-radius:8px;font-size:14px}
+
+  /* silly banner */
+  .banner{
+    margin-top:10px;padding:10px;border-radius:10px;background:linear-gradient(90deg, rgba(255,120,120,0.06), rgba(255,184,107,0.03));
+    display:flex;align-items:center;gap:10px;color:var(--muted);font-size:14px;
+  }
+
+  /* confetti */
+  .confetti-piece{
+    position:fixed;left:50%;top:50%;width:10px;height:10px;pointer-events:none;z-index:9999;opacity:0;
+  }
+
+  footer{margin-top:10px;color:var(--muted);font-size:13px;text-align:center}
+  .tiny{font-size:12px;color:var(--muted)}
+
+  /* playful footer */
+  .footer-row{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:8px}
+  a.link{color:var(--accent);text-decoration:none;font-weight:600}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <main class="card" role="main" aria-labelledby="title">
+      <section class="left">
+        <div class="logo">
+          <div class="emoji">🫠</div>
+          <div>
+            <div class="tiny">Site por você, com carinho e bobagem</div>
+            <h1 id="title">Surpresa Engraçadinha do silvio</h1>
+          </div>
+        </div>
+
+        <p class="lead">Um site pequeno, leve e com senso de humor duvidoso. Clique nos botões — eu prometo que a internet não vai explodir (provavelmente).</p>
+
+        <div class="joke" id="jokeBox">
+          <div class="text" id="jokeText">Quer ouvir uma piada? Clique em "Me Surpreenda"!</div>
+          <div class="foot tiny">Dica: o botão azul é o mais suspeito.</div>
+        </div>
+
+        <div class="buttons">
+          <button class="primary" id="surpriseBtn">🎉 Me surpreenda</button>
+          <button id="newJokeBtn">🔁 Outra piada</button>
+          <button id="toggleDad" class="small">Modo pai de piada: OFF</button>
+          <button id="compliment" class="small">Me elogie</button>
+        </div>
+
+        <div class="banner" id="banner">🤖 O site aprende com cliques — mas continua meio besteirol.</div>
+
+        <footer>
+          <div class="footer-row">
+            <span class="tiny">Feito com</span> <span style="font-size:16px;margin-left:6px">💙</span>
+            <span class="tiny" style="margin-left:8px">— personalize à vontade</span>
+          </div>
+        </footer>
+      </section>
+
+      <aside class="right">
+        <div class="robot">
+          <div class="bot-face">🤖</div>
+          <div>
+            <div style="font-weight:700">BoboBot</div>
+            <div class="bot-text">Diga algo (ou aperte um botão) — respostas estranhas garantidas.</div>
+          </div>
+        </div>
+
+        <div class="responses" id="responses">
+          <div class="resp">BoboBot: Olá! Clique em "Me surpreenda" para começar.</div>
+        </div>
+
+        <input id="userInput" placeholder="Escreve algo engraçado..." style="padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:inherit" />
+
+        <div style="display:flex;gap:8px;">
+          <button id="sayBtn" class="small">Enviar</button>
+          <button id="clearBtn" class="small">Limpar</button>
+        </div>
+
+        <div style="text-align:center;margin-top:6px;color:var(--muted);font-size:12px">
+          Versão: 1.0 — sem cookies, só risadas.
+        </div>
+      </aside>
+    </main>
+  </div>
+
+<!-- confetti pieces (created by script if needed) -->
+<script>
+  // jokes dataset (português, curtas)
+  const jokes = [
+    "Por que o pato entrou na aula? Porque queria aprender a “quac-uém”!",
+    "O que o tomate foi fazer no banco? Tirar extrato.",
+    "Por que o livro foi ao médico? Porque tinha muitas páginas amareladas.",
+    "Sabe por que o relógio é amigo do café? Porque ele nunca dorme.",
+    "— O que é um pontinho vermelho no canto da sala? — É uma formiga olhando pro pôr do sol.",
+    "Por que a aranha é o animal mais carente? Porque vive na teia.",
+    "Se o pão é francês, a torrada é rebelde?",
+    "Qual é o cúmulo da velocidade? Tomar café instantâneo e esperar a água esquentar.",
+    "Eu contei uma piada no elevador — subiu o ânimo de todo mundo.",
+    "Minha planta pediu férias. Acho que ela tava precisando de um pouco de 'ar condicionado' natural."
+  ];
+
+  const dadJokes = [
+    "— Sabe qual é o animal mais antigo? — A zebra. Porque está em preto e branco.",
+    "— O que o chão disse para a mesa? — Nada, chão é mudo.",
+    "— Como o elétron atende ao telefone? — Próton!"
+  ];
+
+  let dadMode = false;
+
+  const jokeText = document.getElementById('jokeText');
+  const surpriseBtn = document.getElementById('surpriseBtn');
+  const newJokeBtn = document.getElementById('newJokeBtn');
+  const toggleDad = document.getElementById('toggleDad');
+  const compliment = document.getElementById('compliment');
+  const responses = document.getElementById('responses');
+  const userInput = document.getElementById('userInput');
+  const sayBtn = document.getElementById('sayBtn');
+  const clearBtn = document.getElementById('clearBtn');
+  const banner = document.getElementById('banner');
+
+  function randomFrom(arr){
+    return arr[Math.floor(Math.random()*arr.length)];
+  }
+
+  // show a joke
+  function showJoke(){
+    const pool = dadMode ? jokes.concat(dadJokes) : jokes;
+    const j = randomFrom(pool);
+    jokeText.textContent = j;
+    appendResponse("BoboBot: " + j);
+  }
+
+  // append response to the right panel
+  function appendResponse(text){
+    const el = document.createElement('div');
+    el.className = 'resp';
+    el.textContent = text;
+    responses.appendChild(el);
+    responses.scrollTop = responses.scrollHeight;
+  }
+
+  // confetti effect (simple)
+  function tinyConfetti(x, y){
+    const colors = ["#ffb86b","#ffd97a","#7de2ff","#ff7b88","#b9ffb0"];
+    for(let i=0;i<18;i++){
+      const el = document.createElement('div');
+      el.className = 'confetti-piece';
+      el.style.background = colors[i % colors.length];
+      el.style.left = (x + (Math.random()*160-80)) + 'px';
+      el.style.top = (y + (Math.random()*160-80)) + 'px';
+      el.style.transform = 'translate3d(0,0,0) rotate('+ (Math.random()*360) +'deg)';
+      el.style.opacity = 1;
+      el.style.width = (6+Math.random()*10)+'px';
+      el.style.height = (6+Math.random()*10)+'px';
+      el.style.borderRadius = (Math.random()>0.5? '2px':'50%');
+      el.style.position = 'fixed';
+      el.style.zIndex = 9999;
+      document.body.appendChild(el);
+      // animate by JS
+      const dx = (Math.random()*600-300);
+      const dy = (200 + Math.random()*400);
+      el.animate([
+        {transform: `translateY(0) rotate(0deg)`, opacity:1},
+        {transform: `translate(${dx}px, ${dy}px) rotate(${Math.random()*720}deg)`, opacity:0}
+      ],{duration:1200+Math.random()*800,easing:'cubic-bezier(.2,.8,.2,1)'});
+      setTimeout(()=> el.remove(), 2200);
+    }
+  }
+
+  // event handlers
+  surpriseBtn.addEventListener('click', (e) => {
+    // position for confetti
+    const rect = surpriseBtn.getBoundingClientRect();
+    const cx = rect.left + rect.width/2;
+    const cy = rect.top + rect.height/2;
+    tinyConfetti(cx, cy);
+
+    // playful surprise possibilities
+    const r = Math.random();
+    if(r < 0.12){
+      jokeText.textContent = "Surpresa: você ganhou um elogio gratuito — você é razoavelmente incrível.";
+      appendResponse("BoboBot: Surpresa rara desbloqueada! ✨");
+    } else if(r < 0.42){
+      showJoke();
+    } else if(r < 0.7){
+      jokeText.textContent = "Modo poema involuntário: Não sou poeta, mas rimando eu tento — café comigo é um bom evento.";
+      appendResponse("BoboBot: Poema improvisado (não reclame).");
+    } else {
+      jokeText.textContent = "Alerta: sua risada pode contagiar — use com moderação.";
+      appendResponse("BoboBot: Mensagem de aviso inútil enviada.");
+    }
+  });
+
+  newJokeBtn.addEventListener('click', showJoke);
+
+  toggleDad.addEventListener('click', () => {
+    dadMode = !dadMode;
+    toggleDad.textContent = 'Modo pai de piada: ' + (dadMode ? 'ON' : 'OFF');
+    banner.textContent = dadMode ? 'Ativei o modo papai. Prepare-se para trocadilhos que machucam.' : 'Modo pai de piada: desligado. O ambiente fica mais elegante.';
+  });
+
+  compliment.addEventListener('click', () => {
+    const compliments = [
+      "Você tem um sorriso que poderia reiniciar roteadores por empatia.",
+      "Se talento fosse Wi-Fi, você seria rede 100% estável.",
+      "Seu senso de humor é tipo café: forte e essencial.",
+      "Você é a pessoa que arruma as meias do universo."
+    ];
+    const c = randomFrom(compliments);
+    jokeText.textContent = c;
+    appendResponse("BoboBot: " + c);
+  });
+
+  sayBtn.addEventListener('click', () => {
+    const text = userInput.value.trim();
+    if(!text) return;
+    appendResponse("Você: " + text);
+    // bot reply (silly)
+    const replies = [
+      "Hmmm... interessante. Meu processador fica todo enrolado de tanto rir.",
+      "Isso me lembra uma história de um biscoito e um sapato. Mas eu esqueci.",
+      "Resposta automática: 🤖 + ☕ = ❤️",
+      "Isso é tão bom que virou meme no meu disco rígido.",
+      "Eu vou anotar no caderno invisível."
+    ];
+    const playful = [
+      "BoboBot: isso é perfeito para uma apresentação de slides sem slides.",
+      "BoboBot: obrigado por contribuir com conteúdo de qualidade duvidosa.",
+      "BoboBot: sinal recebido. Convertendo em piada..."
+    ];
+    const outcome = Math.random();
+    if(outcome < 0.25){
+      appendResponse(randomFrom(playful));
+    } else if(outcome < 0.6){
+      appendResponse("BoboBot: " + randomFrom(replies));
+    } else {
+      appendResponse("BoboBot: ... (silêncio dramático)");
+    }
+    userInput.value = '';
+  });
+
+  clearBtn.addEventListener('click', () => {
+    responses.innerHTML = '';
+    appendResponse("BoboBot: histórico limpo. Nada pode nos deter agora.");
+  });
+
+  // small fun: keyboard shortcut (S) triggers surprise
+  document.addEventListener('keydown', (e) => {
+    if(e.key.toLowerCase() === 's'){
+      surpriseBtn.click();
+    } else if(e.key === 'Enter' && document.activeElement === userInput){
+      sayBtn.click();
+    }
+  });
+
+  // accessibility: announce initial message
+  setTimeout(()=> {
+    appendResponse("BoboBot: pronto! Pressione S para surpresas rápidas.");
+  }, 600);
+
+  // tiny easter egg: date based greeting (without web)
+  (function dateGreeting(){
+    const d = new Date();
+    const hour = d.getHours();
+    let g = "Boa tarde";
+    if(hour < 6) g = "Boa madrugada";
+    else if(hour < 12) g = "Bom dia";
+    else if(hour >= 18) g = "Boa noite";
+    banner.textContent = banner.textContent + ' — ' + g + '!';
+  })();
+
+</script>
+</body>
+</html>
